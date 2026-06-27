@@ -1,0 +1,17 @@
+<script>
+import { initializeApp } from "firebase/app";
+import { getDatabase, ref, onValue } from "firebase/database";
+
+const app = initializeApp({...config});
+const db = getDatabase(app);
+
+onValue(ref(db, 'command'), (snap) => {
+  const data = snap.val();
+  if (data.cmd === "lock") {
+    document.body.innerHTML = `<h1 style="font-size:50px">${data.msg}</h1>`;
+    document.exitFullscreen?.();
+    // Lock pake Screen Wake Lock API biar gak bisa diclose
+    navigator.wakeLock.request('screen');
+  }
+});
+</script>
